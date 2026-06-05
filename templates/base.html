@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="WordSmith — A gamified IELTS vocabulary and paraphrasing platform." />
+  <title>{% block title %}WordSmith{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+
+  {% if session.get('user_id') %}
+  <!-- Navigation Bar (only shown when logged in) -->
+  <nav class="navbar" id="main-navbar">
+    <a href="{{ url_for('home') }}" class="nav-brand">
+      <span class="nav-logo">W</span>
+      <span class="nav-title">WordSmith</span>
+    </a>
+    <div class="nav-links">
+      <a href="{{ url_for('home') }}" class="nav-link" id="nav-play">🎮 Play</a>
+      <a href="{{ url_for('dashboard') }}" class="nav-link" id="nav-dashboard">📊 Dashboard</a>
+      <a href="{{ url_for('leaderboard') }}" class="nav-link" id="nav-leaderboard">🏆 Leaderboard</a>
+      <a href="{{ url_for('logout') }}" class="nav-link nav-logout" id="nav-logout">Logout</a>
+    </div>
+  </nav>
+  {% endif %}
+
+  <!-- Flash Messages -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div class="flash-container">
+      {% for category, message in messages %}
+      <div class="flash-message flash-{{ category }}" id="flash-msg">
+        {{ message }}
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  {% endwith %}
+
+  <!-- Page Content -->
+  <main class="main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% block scripts %}{% endblock %}
+
+</body>
+</html>

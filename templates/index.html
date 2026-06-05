@@ -1,0 +1,551 @@
+{% extends "base.html" %}
+{% block title %}WordSmith — IELTS AI Learning Platform{% endblock %}
+
+{% block content %}
+
+  <!-- START SCREEN / IELTS HUB -->
+  <div id="start-screen" class="screen active screen-wide">
+    <div class="brand">
+      <div class="logo">W</div>
+      <h1>WordSmith AI</h1>
+      <p class="tagline">IELTS AI Preparation & Learning Hub</p>
+    </div>
+
+    <!-- HUB SECTIONS SELECTION -->
+    <div class="hub-grid" id="hub-grid">
+      <div class="hub-card" onclick="selectHubMode('vocabulary')">
+        <span class="hub-icon">🎮</span>
+        <h3>Vocabulary Game</h3>
+        <p>Synonyms, antonyms, and paraphrasing with combo multipliers.</p>
+        <span class="hub-badge">Original Game</span>
+      </div>
+
+      <div class="hub-card" onclick="selectHubMode('reading')">
+        <span class="hub-icon">📚</span>
+        <h3>Reading Lab</h3>
+        <p>Analyze Academic passages with a RAG-powered AI Coach explaining every answer.</p>
+        <span class="hub-badge ai-badge">AI Assistant</span>
+      </div>
+
+      <div class="hub-card" onclick="selectHubMode('listening')">
+        <span class="hub-icon">🎧</span>
+        <h3>Listening Lab</h3>
+        <p>Listen to realistic prompts with custom accents (US/UK) and AI transcript clues.</p>
+        <span class="hub-badge voice-badge">Voice TTS</span>
+      </div>
+
+      <div class="hub-card" onclick="selectHubMode('writing')">
+        <span class="hub-icon">✍️</span>
+        <h3>Writing Lab</h3>
+        <p>Write Task 2 essays and get rated instantly on all 4 official IELTS criteria.</p>
+        <span class="hub-badge ai-badge">AI Grader</span>
+      </div>
+
+      <div class="hub-card" onclick="selectHubMode('speaking')">
+        <span class="hub-icon">🗣️</span>
+        <h3>Speaking Lab</h3>
+        <p>Practice Part 2 Cue Cards with live browser Speech-to-Text transcription and AI feedback.</p>
+        <span class="hub-badge ai-badge">AI Evaluator</span>
+      </div>
+    </div>
+
+    <div class="start-details">
+      <div class="start-personal-best" id="start-personal-best" style="display: none;">
+        <span class="pb-line">🏆 Personal Best Score: <span id="pb-high-score">0</span></span>
+        <span class="pb-line">🔥 Best Streak: <span id="pb-best-streak">0</span></span>
+      </div>
+    </div>
+
+    <div class="start-actions" style="display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; margin-top: 16px;">
+      <button id="resume-btn" class="btn-ghost" onclick="resumeGameFlow()" style="display: none; border: 1px solid var(--accent); color: var(--accent); padding: 12px 40px; border-radius: 100px;">🔄 Resume Paused Game</button>
+    </div>
+  </div>
+
+
+  <!-- MODE 1: VOCABULARY GAME SCREEN -->
+  <div id="game-screen" class="screen">
+    <!-- Top stats -->
+    <div class="top-bar">
+      <div class="stat">
+        <span class="stat-label">Score</span>
+        <span class="stat-value" id="score">0</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">High Score</span>
+        <span class="stat-value" id="high-score">0</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Level</span>
+        <span class="stat-value" id="level">1</span>
+      </div>
+      <div class="stat stat-timer">
+        <span class="stat-label">Time</span>
+        <span class="stat-value" id="timer">15</span>
+      </div>
+    </div>
+
+    <!-- Lives & Freeze row -->
+    <div class="game-bar">
+      <div class="lives-streak">
+        <div class="lives" id="lives">❤️ ❤️ ❤️</div>
+        <div class="streak-display" id="streak-display">
+          <span class="current-streak">🔥 0</span>
+          <span class="combo-multiplier" id="combo-multiplier"></span>
+        </div>
+      </div>
+      <div style="display: flex; gap: 8px;">
+        <button class="freeze-btn" id="freeze-btn" onclick="useFreeze()">❄️ Freeze</button>
+        <button class="stop-btn" id="stop-btn" onclick="pauseGameAndExit()">🛑 Stop</button>
+      </div>
+    </div>
+
+    <!-- Progress bar -->
+    <div class="progress-bar-track">
+      <div class="progress-bar-fill" id="progress-bar"></div>
+    </div>
+
+    <!-- Question card -->
+    <div class="card" id="question-card">
+      <span class="question-type-badge" id="question-type-badge">synonym</span>
+      <p class="question-prompt" id="question-prompt">Choose the synonym of:</p>
+      <h2 class="question-word" id="question-word">"Rapid"</h2>
+    </div>
+
+    <!-- Answer options -->
+    <div class="options" id="options-container"></div>
+
+    <!-- Feedback -->
+    <div class="feedback" id="feedback"></div>
+  </div>
+
+
+  <!-- MODE 2: READING LAB SCREEN -->
+  <div id="reading-screen" class="screen screen-wide">
+    <div class="ielts-header">
+      <button class="btn-back" onclick="exitToHub()">⬅ Hub</button>
+      <h2>Reading Comprehension Lab</h2>
+      <span class="mode-tag">Academic</span>
+    </div>
+
+    <div class="ielts-layout">
+      <!-- Passage Side -->
+      <div class="ielts-passage-panel">
+        <h3 id="reading-passage-title">Passage</h3>
+        <div class="passage-content" id="reading-passage-text">Loading passage...</div>
+      </div>
+
+      <!-- Question Side -->
+      <div class="ielts-workspace-panel">
+        <div class="question-header">
+          <span>Question <span id="reading-q-num">1</span> of <span id="reading-q-total">3</span></span>
+          <span class="reading-score-tracker" id="reading-score-tracker">Score: 0/0</span>
+        </div>
+        
+        <div class="card reading-q-card">
+          <p id="reading-question-text">Loading question...</p>
+        </div>
+
+        <div class="options" id="reading-options-container"></div>
+
+        <div class="ielts-actions-row">
+          <button id="reading-submit-btn" class="btn-ielts-primary" onclick="submitReadingAnswer()" disabled>Submit Answer</button>
+          <button id="reading-ai-btn" class="btn-ielts-ai" onclick="askReadingAI()" style="display: none;">💡 Ask AI Tutor</button>
+          <button id="reading-next-btn" class="btn-ielts-secondary" onclick="nextReadingQuestion()" style="display: none;">Next ➡️</button>
+        </div>
+
+        <div class="feedback" id="reading-feedback"></div>
+
+        <!-- AI Tutor Explanations Box -->
+        <div class="ai-explanation-box" id="reading-ai-box" style="display: none;">
+          <div class="ai-box-header">
+            <span>🤖 AI Tutor Explanation (RAG Mode)</span>
+          </div>
+          <div class="ai-box-content">
+            <p class="ai-text-ref"><strong>Evidence in passage:</strong> <em id="reading-ai-ref"></em></p>
+            <p id="reading-ai-explanation"></p>
+            <div id="reading-ai-options-feedback" class="ai-options-feedback"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- MODE 3: LISTENING LAB SCREEN -->
+  <div id="listening-screen" class="screen screen-wide">
+    <div class="ielts-header">
+      <button class="btn-back" onclick="exitToHub()">⬅ Hub</button>
+      <h2>Listening Comprehension Lab</h2>
+      <span class="mode-tag">Accented Audio</span>
+    </div>
+
+    <div class="listening-controls-card">
+      <div class="voice-setup-row">
+        <div class="setup-group">
+          <label for="listening-voice-select">Accent Select:</label>
+          <select id="listening-voice-select">
+            <option value="uk">British English 🇬🇧</option>
+            <option value="us">American English 🇺🇸</option>
+            <option value="au">Australian English 🇦🇺</option>
+          </select>
+        </div>
+        <div class="setup-group">
+          <label for="listening-speed">Speech Rate: <span id="speed-val">1.0</span>x</label>
+          <input type="range" id="listening-speed" min="0.7" max="1.3" step="0.1" value="1.0" oninput="document.getElementById('speed-val').innerText=this.value">
+        </div>
+      </div>
+
+      <div class="audio-trigger-wrapper">
+        <button id="listening-play-btn" class="audio-play-btn" onclick="playListeningAudio()">🔊 Play Conversation</button>
+        <div class="audio-playing-indicator" id="audio-playing-indicator" style="display: none;">
+          <span class="wave-bar"></span>
+          <span class="wave-bar"></span>
+          <span class="wave-bar"></span>
+          <span class="wave-bar"></span>
+          <p>Audio Playing...</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ielts-layout">
+      <!-- Questions Column -->
+      <div class="ielts-passage-panel" style="flex: 1.2;">
+        <div class="question-header">
+          <span>Question <span id="listening-q-num">1</span> of <span id="listening-q-total">3</span></span>
+          <span class="listening-score-tracker" id="listening-score-tracker">Score: 0/0</span>
+        </div>
+
+        <div class="card listening-q-card">
+          <p id="listening-question-text">Listen to the conversation and answer.</p>
+        </div>
+
+        <div class="options" id="listening-options-container"></div>
+
+        <div class="ielts-actions-row">
+          <button id="listening-submit-btn" class="btn-ielts-primary" onclick="submitListeningAnswer()" disabled>Submit Answer</button>
+          <button id="listening-analyst-btn" class="btn-ielts-ai" onclick="revealListeningScript()" style="display: none;">📜 AI Script Analyst</button>
+          <button id="listening-next-btn" class="btn-ielts-secondary" onclick="nextListeningQuestion()" style="display: none;">Next ➡️</button>
+        </div>
+
+        <div class="feedback" id="listening-feedback"></div>
+      </div>
+
+      <!-- Transcript Column -->
+      <div class="ielts-workspace-panel" style="flex: 0.8;">
+        <div class="ai-explanation-box" id="listening-script-box" style="display: none; height: 100%;">
+          <div class="ai-box-header">
+            <span>📜 AI Transcript & Phonetic Breakdown</span>
+          </div>
+          <div class="ai-box-content">
+            <p><strong>Spoken Text:</strong></p>
+            <blockquote id="listening-transcript-text" style="font-style: italic; border-left: 3px solid var(--accent); padding-left: 10px; margin: 10px 0; color: var(--muted);"></blockquote>
+            <p style="margin-top: 15px;"><strong>AI Listening Clues:</strong></p>
+            <ul id="listening-phonetic-tips" style="padding-left: 20px; font-size: 0.85rem; display: flex; flex-direction: column; gap: 8px;">
+              <li>Pay attention to linking sounds and spelling cues.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- MODE 4: WRITING LAB SCREEN -->
+  <div id="writing-screen" class="screen screen-wide">
+    <div class="ielts-header">
+      <button class="btn-back" onclick="exitToHub()">⬅ Hub</button>
+      <h2>Writing Evaluator Lab</h2>
+      <span class="mode-tag">Task 2 Academic Essay</span>
+    </div>
+
+    <div class="writing-container">
+      <div class="writing-prompt-card">
+        <p class="prompt-label">✍️ Essay Prompt:</p>
+        <h3 id="writing-prompt-text">Loading prompt...</h3>
+      </div>
+
+      <div class="writing-editor-box">
+        <textarea id="writing-textarea" placeholder="Type your IELTS Task 2 essay here (minimum 250 words recommended)..." oninput="updateWritingWordCount()"></textarea>
+        
+        <div class="editor-status-bar">
+          <span id="writing-word-count">0 words</span>
+          <span class="editor-tip">Ideal: 250 - 300 words</span>
+        </div>
+      </div>
+
+      <div class="writing-actions">
+        <button id="writing-grade-btn" class="btn-grade-essay" onclick="submitEssayForGrading()">🤖 Grade Essay with AI</button>
+      </div>
+
+      <!-- Loading spinner for grading -->
+      <div class="grader-loading" id="writing-loading" style="display: none;">
+        <div class="spinner"></div>
+        <p>IELTS AI Examiner is evaluating your grammar, vocabulary, and cohesion...</p>
+      </div>
+
+      <!-- Grading Report Dashboard -->
+      <div class="grading-report" id="writing-report" style="display: none;">
+        <div class="report-header">
+          <div class="report-band-circle">
+            <span class="band-val" id="writing-band">7.0</span>
+            <span class="band-lbl">Band Score</span>
+          </div>
+          <div class="report-meta">
+            <h3>IELTS Writing Task 2 Report</h3>
+            <p>Evaluated on standard official descriptors</p>
+          </div>
+        </div>
+
+        <div class="criteria-scores-grid">
+          <div class="criteria-card">
+            <div class="crit-head">
+              <span class="crit-title">Task Response</span>
+              <span class="crit-score" id="crit-tr-score">7.0</span>
+            </div>
+            <p class="crit-desc" id="crit-tr-feedback">Feedback details</p>
+          </div>
+
+          <div class="criteria-card">
+            <div class="crit-head">
+              <span class="crit-title">Coherence & Cohesion</span>
+              <span class="crit-score" id="crit-cc-score">6.5</span>
+            </div>
+            <p class="crit-desc" id="crit-cc-feedback">Feedback details</p>
+          </div>
+
+          <div class="criteria-card">
+            <div class="crit-head">
+              <span class="crit-title">Lexical Resource</span>
+              <span class="crit-score" id="crit-lr-score">7.5</span>
+            </div>
+            <p class="crit-desc" id="crit-lr-feedback">Feedback details</p>
+          </div>
+
+          <div class="criteria-card">
+            <div class="crit-head">
+              <span class="crit-title">Grammatical Accuracy</span>
+              <span class="crit-score" id="crit-gra-score">6.5</span>
+            </div>
+            <p class="crit-desc" id="crit-gra-feedback">Feedback details</p>
+          </div>
+        </div>
+
+        <div class="report-improvements-section">
+          <h4>💡 Key Suggestions for Improvement</h4>
+          <ul id="writing-improvements-list">
+            <li>Review list</li>
+          </ul>
+        </div>
+
+        <div class="report-improvements-section" id="writing-corrections-section" style="display: none;">
+          <h4>🔧 Grammar & Spelling Corrections</h4>
+          <table class="corrections-table">
+            <thead>
+              <tr>
+                <th>Original Sentence</th>
+                <th>Suggested Revision</th>
+              </tr>
+            </thead>
+            <tbody id="writing-corrections-list">
+            </tbody>
+          </table>
+        </div>
+
+        <div style="text-align: center; margin-top: 20px;">
+          <button class="btn-ielts-primary" onclick="saveIELTSResult('writing')">💾 Save Result & Exit</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- MODE 5: SPEAKING LAB SCREEN -->
+  <div id="speaking-screen" class="screen screen-wide">
+    <div class="ielts-header">
+      <button class="btn-back" onclick="exitToHub()">⬅ Hub</button>
+      <h2>Speaking Interview Lab</h2>
+      <span class="mode-tag">Part 2 Cue Card</span>
+    </div>
+
+    <div class="ielts-layout">
+      <!-- Left side: Cue card -->
+      <div class="ielts-passage-panel" style="flex: 0.9;">
+        <div class="cue-card-box">
+          <p class="cue-card-tag">🗣️ CUE CARD TOPIC</p>
+          <h3 id="speaking-cue-card-topic">Describe a book you read recently.</h3>
+          <div class="cue-card-bullets" id="speaking-cue-card-details">
+            Loading cue card points...
+          </div>
+        </div>
+
+        <div class="speaking-timer-wrapper">
+          <span class="timer-lbl">Speaking Time:</span>
+          <span class="timer-digits" id="speaking-duration">00:00</span>
+          <p class="timer-subtip">Target: 1 to 2 minutes</p>
+        </div>
+
+        <div class="speaking-controls-row">
+          <button id="speaking-record-btn" class="speaking-record-btn" onclick="toggleSpeakingRecording()">🎙️ Start Recording</button>
+          <button id="speaking-submit-btn" class="btn-grade-essay" style="display: none; width: auto; padding: 12px 24px;" onclick="submitSpeakingTranscript()">🤖 Evaluate Speech</button>
+        </div>
+      </div>
+
+      <!-- Right side: Transcript and AI report -->
+      <div class="ielts-workspace-panel" style="flex: 1.1;">
+        <!-- Transcription Box -->
+        <div class="ai-explanation-box" style="margin-bottom: 20px; height: auto;">
+          <div class="ai-box-header">
+            <span>🗣️ Real-time Speech Transcription</span>
+          </div>
+          <div class="ai-box-content">
+            <textarea id="speaking-transcript-area" placeholder="Your speech transcription will appear here in real-time as you speak..." oninput="updateSpeakingSubmitButton()"></textarea>
+            <p style="font-size: 0.72rem; color: var(--muted); margin-top: 4px;">*Ensure microphone permissions are granted. You can edit the text before submitting if the speech recognition had minor typos.</p>
+          </div>
+        </div>
+
+        <!-- Loading spinner for grading -->
+        <div class="grader-loading" id="speaking-loading" style="display: none;">
+          <div class="spinner"></div>
+          <p>IELTS AI Voice Examiner is analyzing speech fluency, filler frequencies, and vocabulary complexity...</p>
+        </div>
+
+        <!-- Speaking Report Dashboard -->
+        <div class="grading-report" id="speaking-report" style="display: none;">
+          <div class="report-header">
+            <div class="report-band-circle">
+              <span class="band-val" id="speaking-band">6.5</span>
+              <span class="band-lbl">Band Score</span>
+            </div>
+            <div class="report-meta">
+              <h3>IELTS Speaking evaluation</h3>
+              <p>Evaluated from transcript metrics</p>
+            </div>
+          </div>
+
+          <div class="criteria-scores-grid">
+            <div class="criteria-card">
+              <div class="crit-head">
+                <span class="crit-title">Fluency & Coherence</span>
+                <span class="crit-score" id="crit-fc-score">6.5</span>
+              </div>
+              <p class="crit-desc" id="crit-fc-feedback">Feedback details</p>
+            </div>
+
+            <div class="criteria-card">
+              <div class="crit-head">
+                <span class="crit-title">Lexical Resource</span>
+                <span class="crit-score" id="crit-slr-score">6.0</span>
+              </div>
+              <p class="crit-desc" id="crit-slr-feedback">Feedback details</p>
+            </div>
+
+            <div class="criteria-card">
+              <div class="crit-head">
+                <span class="crit-title">Grammatical Range</span>
+                <span class="crit-score" id="crit-sgra-score">7.0</span>
+              </div>
+              <p class="crit-desc" id="crit-sgra-feedback">Feedback details</p>
+            </div>
+
+            <div class="criteria-card">
+              <div class="crit-head">
+                <span class="crit-title">Pronunciation</span>
+                <span class="crit-score" id="crit-sp-score">6.5</span>
+              </div>
+              <p class="crit-desc" id="crit-sp-feedback">Feedback details</p>
+            </div>
+          </div>
+
+          <div class="speech-metrics-row">
+            <div class="metric-badge">
+              <strong>Speaking Rate:</strong> <span id="speech-wpm">0 WPM</span>
+            </div>
+            <div class="metric-badge">
+              <strong>Fillers Found:</strong> <span id="speech-fillers">None</span>
+            </div>
+          </div>
+
+          <div class="report-improvements-section">
+            <h4>🗣️ AI Coaching Tips</h4>
+            <ul id="speaking-tips-list">
+              <li>Tips</li>
+            </ul>
+          </div>
+
+          <div style="text-align: center; margin-top: 20px;">
+            <button class="btn-ielts-primary" onclick="saveIELTSResult('speaking')">💾 Save Result & Exit</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- REVIVE SCREEN -->
+  <div id="revive-screen" class="screen">
+    <div class="revive-content">
+      <span class="revive-icon">💫</span>
+      <h2>Out of lives!</h2>
+      <p class="revive-text">You have a one-time revive. Use it now?</p>
+      <div class="revive-buttons">
+        <button class="btn-primary" onclick="useRevive()">Revive &amp; Continue</button>
+        <button class="btn-ghost" onclick="endGame()">No, End Game</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- GAME OVER SCREEN (FOR VOCABULARY GAME) -->
+  <div id="gameover-screen" class="screen">
+    <div class="gameover-content">
+      <span class="gameover-icon" id="gameover-icon">🏆</span>
+      <h2>Game Over</h2>
+      <p class="final-score-label">Final Score</p>
+      <p class="final-score" id="final-score">0</p>
+      
+      <div id="high-score-banner" class="high-score-banner" style="display: none;">
+        <span class="high-score-emoji">✨</span>
+        <span class="high-score-text" id="high-score-text">New High Score!</span>
+      </div>
+
+      <!-- New achievements unlocked this game -->
+      <div id="new-achievements" class="new-achievements" style="display: none;"></div>
+
+      <div class="final-stats">
+        <div class="final-stat">
+          <span class="final-stat-value rank-badge" id="final-rank">Beginner</span>
+          <span class="final-stat-label">Your Rank</span>
+        </div>
+        <div class="final-stat">
+          <span class="final-stat-value" id="final-high-score">0</span>
+          <span class="final-stat-label">High Score</span>
+        </div>
+        <div class="final-stat">
+          <span class="final-stat-value" id="final-best-streak">0</span>
+          <span class="final-stat-label">Best Streak</span>
+        </div>
+        <div class="final-stat">
+          <span class="final-stat-value" id="final-level">1</span>
+          <span class="final-stat-label">Level</span>
+        </div>
+      </div>
+
+      <div class="final-accuracy">
+        <span class="accuracy-value" id="final-accuracy">0%</span>
+        <span class="accuracy-label">Accuracy</span>
+      </div>
+
+      <div class="motivational-message" id="motivational-message"></div>
+
+      <div class="gameover-actions">
+        <button class="btn-primary" onclick="startGame()">Play Again</button>
+        <button class="btn-ghost" onclick="exitToHub()">Exit to IELTS Hub</button>
+      </div>
+    </div>
+  </div>
+
+{% endblock %}
+
+{% block scripts %}
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+{% endblock %}

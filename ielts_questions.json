@@ -1,0 +1,188 @@
+{
+  "reading": [
+    {
+      "id": 1,
+      "title": "The Impact of Telemedicine on Remote Communities",
+      "passage": "In recent decades, telemedicine has emerged as a revolutionary force in healthcare delivery, particularly for individuals residing in remote and rural geographical regions. Historically, residents of these areas faced substantial hurdles in accessing specialized medical care, often requiring hours of travel to reach metropolitan clinical facilities. Telemedicine leverages telecommunication technologies to bridge this gap, enabling real-time video consultations, electronic health record transmission, and remote monitoring of vital statistics. Research indicates that this digital intervention has significantly reduced patient travel expenses, lowered hospitalization rates, and expedited critical treatment intervals. However, obstacles persist. The primary challenge remains the lack of reliable broadband infrastructure in developing regions, which restricts video feeds. Furthermore, some healthcare professionals express concerns regarding the reduction of direct patient contact, which they argue is essential for building rapport and picking up on subtle physical indicators of disease.",
+      "questions": [
+        {
+          "id": 101,
+          "question": "What is the main advantage of telemedicine for rural residents according to the text?",
+          "options": [
+            "It eliminates the need for any specialized clinical treatment.",
+            "It bridges the geographical gap to access specialized medical consultation.",
+            "It provides free medications and electronic records to patients.",
+            "It guarantees broadband infrastructure in remote towns."
+          ],
+          "answer": "It bridges the geographical gap to access specialized medical consultation."
+        },
+        {
+          "id": 102,
+          "question": "Which of the following is cited as a technical barrier to telemedicine?",
+          "options": [
+            "High travel expenses for elderly patients.",
+            "Lack of proper medical diagnostic tools in cities.",
+            "Inadequate broadband infrastructure in developing regions.",
+            "A drop in direct interaction between doctors and nurse practitioners."
+          ],
+          "answer": "Inadequate broadband infrastructure in developing regions."
+        },
+        {
+          "id": 103,
+          "question": "Why do some doctors express concern about remote consultations?",
+          "options": [
+            "They believe it increases patient travel costs unnecessarily.",
+            "They fear video feeds are easily hacked by malicious third parties.",
+            "They believe direct contact is vital to observe subtle physical symptoms.",
+            "They argue electronic records are too difficult to transmit."
+          ],
+          "answer": "They believe direct contact is vital to observe subtle physical symptoms."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "The Ecological Significance of Coastal Wetlands",
+      "passage": "Coastal wetlands, which include salt marshes and mangrove forests, are among the most productive ecosystems on Earth. These environments play a vital role in coastal defense, acting as natural buffers that absorb the energy of storm surges and reduce coastal erosion. Moreover, wetlands are incredibly efficient carbon sinks; they sequester atmospheric carbon dioxide at rates up to ten times higher than tropical rainforests, locking it in the saturated soil for centuries. Despite their ecological value, wetlands are disappearing rapidly due to urban expansion and aquaculture developments. Conservationists argue that preserving these habitats is not only crucial for biodiversity but is also an economically sensible strategy to mitigate the adverse impacts of rising sea levels.",
+      "questions": [
+        {
+          "id": 201,
+          "question": "What role do coastal wetlands play in physical protection?",
+          "options": [
+            "They host aquaculture developments to feed coastal towns.",
+            "They act as barriers that absorb storm surge energy and prevent erosion.",
+            "They release stored carbon dioxide to warm cold coastal waters.",
+            "They grow tropical trees that can withstand strong winds."
+          ],
+          "answer": "They act as barriers that absorb storm surge energy and prevent erosion."
+        },
+        {
+          "id": 202,
+          "question": "How does the carbon storage of wetlands compare to tropical rainforests?",
+          "options": [
+            "Wetlands sequester carbon at a lower rate due to soil saturation.",
+            "Wetlands store approximately the same amount of carbon as forests.",
+            "Wetlands sequester carbon up to ten times faster than tropical forests.",
+            "Wetlands do not store carbon but release oxygen rapidly."
+          ],
+          "answer": "Wetlands sequester carbon up to ten times faster than tropical forests."
+        },
+        {
+          "id": 203,
+          "question": "What is the primary cause of the rapid loss of coastal wetlands?",
+          "options": [
+            "Rising sea levels that submerge marsh plants.",
+            "Natural disasters such as coastal hurricanes and high storms.",
+            "Human activities like aquaculture and urban expansion.",
+            "A lack of biodiversity which leads to ecosystem decay."
+          ],
+          "answer": "Human activities like aquaculture and urban expansion."
+        }
+      ]
+    }
+  ],
+  "listening": [
+    {
+      "id": 1,
+      "title": "Part 1: University Course Inquiry",
+      "script": "Hello and welcome to the admissions office. My name is Susan. I will be helping you with your course registration inquiry today. Are you interested in our undergraduate or postgraduate programs? Oh, postgraduate, excellent. Most of our Master's programs, especially in Science and Engineering, require a minimum IELTS band score of 6.5, with no individual component score below 6.0. The annual tuition fee for international students is 18,500 pounds, but if you apply before the 15th of July, you are eligible for an early bird discount of 1,000 pounds. To submit your application, you must provide certified copies of your university transcripts, two letters of recommendation, and a statement of purpose outlining your research interests.",
+      "questions": [
+        {
+          "id": 301,
+          "question": "What is the minimum IELTS band score required for Master's programs?",
+          "options": [
+            "An overall score of 6.0.",
+            "An overall score of 6.5 with no band below 6.0.",
+            "An overall score of 7.0 with no band below 6.5.",
+            "No score is required for postgraduate science applicants."
+          ],
+          "answer": "An overall score of 6.5 with no band below 6.0."
+        },
+        {
+          "id": 302,
+          "question": "What is the early bird discount amount and deadline?",
+          "options": [
+            "500 pounds if applying before 1st of July.",
+            "1,000 pounds if applying before 15th of July.",
+            "1,500 pounds if applying before 30th of August.",
+            "1,000 pounds if applying before 15th of June."
+          ],
+          "answer": "1,000 pounds if applying before 15th of July."
+        },
+        {
+          "id": 303,
+          "question": "Which document is NOT explicitly mentioned as required for the application?",
+          "options": [
+            "Certified copies of university transcripts.",
+            "Two letters of recommendation.",
+            "A personal statement of purpose.",
+            "A copy of the applicant's current passport."
+          ],
+          "answer": "A copy of the applicant's current passport."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Part 2: Environmental Science Lecture",
+      "script": "Good morning class. Today we will continue our module on renewable energy resources, focusing specifically on geothermal energy. Geothermal energy refers to the thermal energy generated and stored in the Earth's core. Unlike solar and wind power, which are intermittent and depend on weather conditions, geothermal energy offers a reliable, continuous power supply, operating twenty-four hours a day. The steam that drives the generators is extracted from underground reservoirs of hot water. Currently, Iceland is the global leader in this field, generating over twenty-five percent of its electricity from geothermal sources. However, installation costs are very high, and there is a risk of triggering minor seismic activity during deep drilling operations.",
+      "questions": [
+        {
+          "id": 401,
+          "question": "What is the main benefit of geothermal energy compared to solar and wind energy?",
+          "options": [
+            "It is significantly cheaper to install initially.",
+            "It is completely free of any seismic risks.",
+            "It provides a constant, reliable twenty-four hour power supply.",
+            "It is more widely distributed across the globe."
+          ],
+          "answer": "It provides a constant, reliable twenty-four hour power supply."
+        },
+        {
+          "id": 402,
+          "question": "Which country produces over a quarter of its electricity from geothermal energy?",
+          "options": [
+            "The United States.",
+            "New Zealand.",
+            "Iceland.",
+            "Norway."
+          ],
+          "answer": "Iceland."
+        },
+        {
+          "id": 403,
+          "question": "What is one drawback of geothermal drilling mentioned in the lecture?",
+          "options": [
+            "It leads to toxic chemical spills in lakes.",
+            "It can trigger minor seismic activity.",
+            "It requires high levels of solar radiation.",
+            "It pollutes the air with sulfur fumes."
+          ],
+          "answer": "It can trigger minor seismic activity."
+        }
+      ]
+    }
+  ],
+  "writing": [
+    {
+      "id": 1,
+      "prompt": "Some people believe that artificial intelligence will replace humans in most professional jobs. To what extent do you agree or disagree with this statement? Give reasons and examples."
+    },
+    {
+      "id": 2,
+      "prompt": "International travel has become cheaper and more popular. Do the advantages of this trend outweigh the disadvantages? Support your opinion with relevant arguments."
+    }
+  ],
+  "speaking": [
+    {
+      "id": 1,
+      "topic": "Describe a book you read recently that you found useful.",
+      "cue_card": "Describe a book you read recently that you found useful.\n\nYou should say:\n- What book it was\n- Why you decided to read it\n- What information it contained\nAnd explain why you found it useful."
+    },
+    {
+      "id": 2,
+      "topic": "Describe a memorable journey you have taken.",
+      "cue_card": "Describe a memorable journey you have taken.\n\nYou should say:\n- Where you went\n- How you traveled there\n- Who you went with\nAnd explain why this journey was so memorable to you."
+    }
+  ]
+}

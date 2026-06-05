@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — WordSmith{% endblock %}
+
+{% block content %}
+<div class="dashboard-container" id="dashboard-container">
+
+  <!-- Welcome Header -->
+  <div class="dashboard-header" id="dashboard-header">
+    <div class="welcome-section">
+      <h1>Welcome, <span class="accent-text">{{ user.username }}</span></h1>
+      <p class="tagline">Here's your progress overview</p>
+    </div>
+    <a href="{{ url_for('home') }}" class="btn-primary" id="play-now-btn">🎮 Play Now</a>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="stats-grid" id="stats-grid">
+    <div class="dash-card">
+      <span class="dash-card-icon">⭐</span>
+      <span class="dash-card-value">{{ total_xp }}</span>
+      <span class="dash-card-label">Total XP</span>
+    </div>
+    <div class="dash-card">
+      <span class="dash-card-icon">🎓</span>
+      <span class="dash-card-value">{{ "%.1f"|format(avg_band) }}</span>
+      <span class="dash-card-label">Avg IELTS Band</span>
+    </div>
+    <div class="dash-card">
+      <span class="dash-card-icon">🎮</span>
+      <span class="dash-card-value">{{ vocab_high_score }}</span>
+      <span class="dash-card-label">Vocab High Score</span>
+    </div>
+    <div class="dash-card">
+      <span class="dash-card-icon">🔥</span>
+      <span class="dash-card-value">{{ stats.best_streak if stats else 0 }}</span>
+      <span class="dash-card-label">Best Streak</span>
+    </div>
+  </div>
+
+  <!-- Achievements Section -->
+  <div class="dashboard-section" id="achievements-section">
+    <h2 class="section-title">🏅 Achievements</h2>
+    <div class="achievements-grid">
+      {% for ach in all_achievements %}
+      <div class="achievement-card {% if ach.name in achievement_names %}unlocked{% else %}locked{% endif %}" id="ach-{{ loop.index }}">
+        <span class="achievement-icon">{{ ach.icon }}</span>
+        <span class="achievement-name">{{ ach.name }}</span>
+        <span class="achievement-desc">{{ ach.desc }}</span>
+        {% if ach.name in achievement_names %}
+        <span class="achievement-status">✅ Unlocked</span>
+        {% else %}
+        <span class="achievement-status locked-status">🔒 Locked</span>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- Recent Games Section -->
+  <div class="dashboard-section" id="recent-games-section">
+    <h2 class="section-title">📋 Recent Games</h2>
+
+    {% if recent_games %}
+    <div class="table-wrapper">
+      <table class="data-table" id="recent-games-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Type</th>
+            <th>Score / Band</th>
+            <th>Details / Metrics</th>
+            <th>Accuracy / Level</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for game in recent_games %}
+          <tr>
+            <td>{{ loop.index }}</td>
+            <td style="font-weight: 500;">
+              {% if game.mode == 'vocabulary' or not game.mode %}
+                🎮 Vocabulary Game
+              {% elif game.mode == 'reading' %}
+                📚 Reading Lab
+              {% elif game.mode == 'listening' %}
+                🎧 Listening Lab
+              {% elif game.mode == 'writing' %}
+                ✍️ Writing Lab
+              {% elif game.mode == 'speaking' %}
+                🗣️ Speaking Lab
+              {% else %}
+                {{ game.mode|capitalize }}
+              {% endif %}
+            </td>
+            <td class="accent-text" style="font-weight: 600;">
+              {% if game.mode == 'vocabulary' or not game.mode %}
+                {{ game.score }} pts
+              {% else %}
+                Band {{ "%.1f"|format(game.score / 10.0) }}
+              {% endif %}
+            </td>
+            <td>
+              {% if game.mode == 'vocabulary' or not game.mode %}
+                Best Streak: 🔥 {{ game.best_streak }}
+              {% else %}
+                AI Graded Session
+              {% endif %}
+            </td>
+            <td>
+              {% if game.mode == 'vocabulary' or not game.mode %}
+                Level {{ game.level_reached }} ({{ "%.1f"|format(game.accuracy) }}%)
+              {% else %}
+                Completed
+              {% endif %}
+            </td>
+            <td>{{ game.played_at.strftime("%b %d, %H:%M") }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="empty-state" id="no-games-message">
+      <span class="empty-icon">🎮</span>
+      <p>No games played yet. Start your first game!</p>
+      <a href="{{ url_for('home') }}" class="btn-primary">Play Now</a>
+    </div>
+    {% endif %}
+  </div>
+
+</div>
+{% endblock %}

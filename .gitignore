@@ -1,0 +1,50 @@
+# ── Python ──────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.egg-info/
+dist/
+build/
+*.egg
+
+# ── Virtual Environment ─────────────────────────
+venv/
+.venv/
+env/
+.env
+
+# ── Database ────────────────────────────────────
+*.db
+*.sqlite3
+
+# ── Environment Variables ───────────────────────
+.env
+.env.local
+.env.production
+
+# ── IDE & Editor ────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ── OS Generated ────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+
+# ── Logs ────────────────────────────────────────
+*.log
+logs/
+
+# ── Misc ────────────────────────────────────────
+*.bak
+*.tmp
+*.temp

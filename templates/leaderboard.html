@@ -1,0 +1,160 @@
+{% extends "base.html" %}
+{% block title %}Leaderboard — WordSmith{% endblock %}
+
+{% block content %}
+<div class="leaderboard-container" id="leaderboard-container">
+
+  <div class="leaderboard-header">
+    <h1>🏆 Leaderboard</h1>
+    <p class="tagline">See how you stack up against other players</p>
+  </div>
+
+  <!-- Tab Buttons -->
+  <div class="tab-bar" id="leaderboard-tabs">
+    <button class="tab-btn active" onclick="showTab('scores')" id="tab-scores">🏆 Top Scores</button>
+    <button class="tab-btn" onclick="showTab('streaks')" id="tab-streaks">🔥 Best Streaks</button>
+    <button class="tab-btn" onclick="showTab('accuracy')" id="tab-accuracy">🎯 Accuracy</button>
+  </div>
+
+  <!-- Top Scores Tab -->
+  <div class="tab-content active" id="tab-content-scores">
+    {% if top_scores %}
+    <div class="table-wrapper">
+      <table class="data-table" id="scores-table">
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Player</th>
+            <th>High Score</th>
+            <th>Games</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in top_scores %}
+          <tr class="{% if row.username == user.username %}highlight-row{% endif %}">
+            <td>
+              {% if loop.index == 1 %}🥇
+              {% elif loop.index == 2 %}🥈
+              {% elif loop.index == 3 %}🥉
+              {% else %}{{ loop.index }}
+              {% endif %}
+            </td>
+            <td class="{% if row.username == user.username %}accent-text{% endif %}">{{ row.username }}</td>
+            <td class="accent-text">{{ row.highest_score }}</td>
+            <td>{{ row.total_games }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="empty-state" id="no-scores">
+      <span class="empty-icon">🏆</span>
+      <p>No scores yet. Be the first to play!</p>
+    </div>
+    {% endif %}
+  </div>
+
+  <!-- Best Streaks Tab -->
+  <div class="tab-content" id="tab-content-streaks">
+    {% if top_streaks %}
+    <div class="table-wrapper">
+      <table class="data-table" id="streaks-table">
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Player</th>
+            <th>Best Streak</th>
+            <th>Games</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in top_streaks %}
+          <tr class="{% if row.username == user.username %}highlight-row{% endif %}">
+            <td>
+              {% if loop.index == 1 %}🥇
+              {% elif loop.index == 2 %}🥈
+              {% elif loop.index == 3 %}🥉
+              {% else %}{{ loop.index }}
+              {% endif %}
+            </td>
+            <td class="{% if row.username == user.username %}accent-text{% endif %}">{{ row.username }}</td>
+            <td class="accent-text">🔥 {{ row.best_streak }}</td>
+            <td>{{ row.total_games }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="empty-state" id="no-streaks">
+      <span class="empty-icon">🔥</span>
+      <p>No streaks recorded yet.</p>
+    </div>
+    {% endif %}
+  </div>
+
+  <!-- Accuracy Tab -->
+  <div class="tab-content" id="tab-content-accuracy">
+    {% if top_accuracy %}
+    <div class="table-wrapper">
+      <table class="data-table" id="accuracy-table">
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Player</th>
+            <th>Accuracy</th>
+            <th>Games</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in top_accuracy %}
+          <tr class="{% if row.username == user.username %}highlight-row{% endif %}">
+            <td>
+              {% if loop.index == 1 %}🥇
+              {% elif loop.index == 2 %}🥈
+              {% elif loop.index == 3 %}🥉
+              {% else %}{{ loop.index }}
+              {% endif %}
+            </td>
+            <td class="{% if row.username == user.username %}accent-text{% endif %}">{{ row.username }}</td>
+            <td class="accent-text">{{ "%.1f"|format(row.average_accuracy) }}%</td>
+            <td>{{ row.total_games }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="empty-state" id="no-accuracy">
+      <span class="empty-icon">🎯</span>
+      <p>Play at least 3 games to appear here.</p>
+    </div>
+    {% endif %}
+  </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  /**
+   * Switch between leaderboard tabs (Scores / Streaks / Accuracy).
+   */
+  function showTab(tabName) {
+    // Hide all tab contents
+    document.querySelectorAll(".tab-content").forEach(function (el) {
+      el.classList.remove("active");
+    });
+
+    // Deactivate all tab buttons
+    document.querySelectorAll(".tab-btn").forEach(function (btn) {
+      btn.classList.remove("active");
+    });
+
+    // Show the selected tab
+    document.getElementById("tab-content-" + tabName).classList.add("active");
+    document.getElementById("tab-" + tabName).classList.add("active");
+  }
+</script>
+{% endblock %}
